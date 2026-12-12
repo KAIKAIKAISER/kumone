@@ -65,7 +65,7 @@ final class LocalMusicLibrary: ObservableObject {
 
 struct LocalMusicLibraryView: View {
     @StateObject private var library = LocalMusicLibrary.shared
-    @EnvironmentObject private var player: PlayerService
+    @ObservedObject private var player = PlayerService.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var searchText = ""
 
@@ -171,7 +171,7 @@ struct LocalMusicLibraryView: View {
         VStack(spacing: 14) {
             Image(systemName: "music.note.house")
                 .font(.system(size: 42))
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(Color(NativeTheme.accent))
             Text("读取本地音乐")
                 .font(.title3.weight(.semibold))
             Text("允许 Kumone 读取设备音乐资料库，即可浏览和播放已下载的歌曲。")
@@ -234,17 +234,17 @@ private struct LocalMusicRow: View {
     var body: some View {
         HStack(spacing: 12) {
             RoundedRectangle(cornerRadius: 7, style: .continuous)
-                .fill(Theme.accent.opacity(0.12))
+                .fill(Color(NativeTheme.accent).opacity(0.12))
                 .overlay {
                     Image(systemName: isCurrent ? "waveform" : "music.note")
-                        .foregroundStyle(isCurrent ? Theme.accent : .secondary)
+                        .foregroundStyle(isCurrent ? Color(NativeTheme.accent) : .secondary)
                 }
                 .frame(width: 42, height: 42)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(track.name)
                     .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
-                    .foregroundStyle(isCurrent ? Theme.accent : .primary)
+                    .foregroundStyle(isCurrent ? Color(NativeTheme.accent) : .primary)
                     .lineLimit(1)
                 Text("\(track.artistNames) · \(track.album.name)")
                     .font(.caption)
@@ -264,5 +264,15 @@ private extension String {
     var nilIfBlank: String? {
         trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : self
     }
+}
+
+final class LocalMusicLibraryViewController: UIHostingController<LocalMusicLibraryView> {
+    init() {
+        super.init(rootView: LocalMusicLibraryView())
+        title = String(localized: "本地音乐")
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError() }
 }
 #endif
