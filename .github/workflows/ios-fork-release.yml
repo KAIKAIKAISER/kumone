@@ -69,7 +69,7 @@ jobs:
             echo "- 🎨 **全新原生 UIKit / AppKit 架构重塑（v0.4.0）**：全面采用原生界面重写，在 iOS 26 / macOS 26 呈现液态玻璃（Liquid Glass）质感，同时兼容旧系统；全面提升滚动与转场流畅度。"
             echo "- 🎚️ **iOS AutoMix 智能过渡引擎（v0.4.0）**：将 macOS 的无缝衔接、卡拍交叉淡化与响度均衡过渡引擎完整带到 iOS。"
             echo "- 🎙️ **播客频道与自定义音源脚本（v0.4.0）**：新增播客页面与搜索分类，支持通过文件/链接/粘贴导入洛雪音乐（LX Music）格式自定义音源脚本。"
-            echo "- 🗣️ **Siri 与快捷指令 / URL 联动（v0.4.0）**：支持语音及快捷指令控制播放，支持直接粘贴网易云分享链接或文本与 `kumone://` 跳转。"
+            echo "- 🗣️ **Siri 与快捷指令 / URL 联动（v0.4.0）**：支持语音及快捷指令控制播放，支持直接粘贴网易云分享链接或文本与 \`kumone://\` 跳转。"
             echo "- ⬇️ **独立下载音质与第三方音源下载导出（v0.4.1）**：支持单独设置下载音质并可通过已启用音源回退下载校验；支持将已下载歌曲按「歌手 - 歌名」导出分享。"
             echo "- 🛡️ **-460 风控修复与稳定性提升（v0.4.0 & v0.4.1）**：彻底解决「检测到您的网络环境存在风险」(-460) 导致无法播放的问题，并修复启动歌词加载延迟、左滑评论空页、FM/播客播放按钮无响应及歌词重影等细节问题。"
             echo "- 🎵 **VIP 歌曲播放稳定性增强（Fork 专属）**：iOS/macOS 双端持续保留阶梯式音质自适应回退（Hi-Res -> 无损 -> 极高 -> 较高 -> 标准）与网络/鉴权瞬时重试机制。"
@@ -82,6 +82,8 @@ jobs:
           if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "dist/$ASSET_NAME" \
               --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$RELEASE_TAG" \
+              --repo "$GITHUB_REPOSITORY" --notes-file "$NOTES"
           else
             gh release create "$RELEASE_TAG" "dist/$ASSET_NAME" \
               --repo "$GITHUB_REPOSITORY" \

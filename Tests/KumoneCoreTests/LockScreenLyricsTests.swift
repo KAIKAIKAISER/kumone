@@ -8,8 +8,8 @@ struct LockScreenLyricsTests {
     func activeLineMetadata() throws {
         let track = try localTrack()
         let lyrics = ParsedLyrics(lines: [
-            LyricLine(id: 0, time: 0, text: "First line"),
-            LyricLine(id: 1, time: 10, text: "Second line"),
+            LyricLine(id: 0, time: 0, end: 6, text: "First line"),
+            LyricLine(id: 1, time: 10, end: 16, text: "Second line"),
         ])
 
         let metadata = LockScreenLyricsFormatter.metadata(
@@ -25,7 +25,7 @@ struct LockScreenLyricsTests {
     func blankLineMetadata() throws {
         let track = try localTrack()
         let lyrics = ParsedLyrics(lines: [
-            LyricLine(id: 0, time: 0, text: "   "),
+            LyricLine(id: 0, time: 0, end: 6, text: "   "),
         ])
 
         #expect(LockScreenLyricsFormatter.metadata(
