@@ -10,7 +10,7 @@ on:
       marketing_version:
         description: "CFBundleShortVersionString"
         required: true
-        default: "0.4.1"
+        default: "0.4.2"
         type: string
 
 permissions:
@@ -63,18 +63,15 @@ jobs:
         run: |
           NOTES="$RUNNER_TEMP/release-notes.md"
           {
-            echo "Unsigned iOS build from commit \`$(git rev-parse --short HEAD)\` (synced with upstream \`v0.4.1\`)."
+            echo "Unsigned iOS build from commit \`$(git rev-parse --short HEAD)\` (synced with upstream \`v0.4.2\` + \`main\` through \`8b3cdb5\`)."
             echo
             echo "### What's Changed in this Release"
-            echo "- 🎨 **全新原生 UIKit / AppKit 架构重塑（v0.4.0）**：全面采用原生界面重写，在 iOS 26 / macOS 26 呈现液态玻璃（Liquid Glass）质感，同时兼容旧系统；全面提升滚动与转场流畅度。"
-            echo "- 🎚️ **iOS AutoMix 智能过渡引擎（v0.4.0）**：将 macOS 的无缝衔接、卡拍交叉淡化与响度均衡过渡引擎完整带到 iOS。"
-            echo "- 🎙️ **播客频道与自定义音源脚本（v0.4.0）**：新增播客页面与搜索分类，支持通过文件/链接/粘贴导入洛雪音乐（LX Music）格式自定义音源脚本。"
-            echo "- 🗣️ **Siri 与快捷指令 / URL 联动（v0.4.0）**：支持语音及快捷指令控制播放，支持直接粘贴网易云分享链接或文本与 \`kumone://\` 跳转。"
-            echo "- ⬇️ **独立下载音质与第三方音源下载导出（v0.4.1）**：支持单独设置下载音质并可通过已启用音源回退下载校验；支持将已下载歌曲按「歌手 - 歌名」导出分享。"
-            echo "- 🛡️ **-460 风控修复与稳定性提升（v0.4.0 & v0.4.1）**：彻底解决「检测到您的网络环境存在风险」(-460) 导致无法播放的问题，并修复启动歌词加载延迟、左滑评论空页、FM/播客播放按钮无响应及歌词重影等细节问题。"
-            echo "- 🎵 **VIP 歌曲播放稳定性增强（Fork 专属）**：iOS/macOS 双端持续保留阶梯式音质自适应回退（Hi-Res -> 无损 -> 极高 -> 较高 -> 标准）与网络/鉴权瞬时重试机制。"
-            echo "- 🚫 **彻底移除更新菜单与弹窗（Fork 专属）**：去除全新原生界面与菜单栏中的检查更新入口与启动自动检查，纯净离线体验。"
-            echo "- 📂 **本地音乐库与锁屏实时歌词（Fork 专属）**：将设备本地音乐库完整适配接入原生 UIKit 我的页面并自动绕过 AutoMix 引擎冲突，延续系统锁屏 / 灵动岛实时歌词同步。"
+            echo "- 💿 **AutoMix 专辑顺序无缝衔接（v0.4.2 #263）**：开启智能过渡（AutoMix）时，同一张专辑中按顺序相邻的两首歌改为纯无缝衔接（gapless），不再强行交叉淡入或卡拍混音，保证连贯编排的专辑原汁原味听完（iOS / macOS 双端生效，洗牌/乱序队列仍保持智能过渡）。"
+            echo "- 🪟 **macOS 设置窗口与界面优化（#271 / #272 / #273）**：将 macOS 设置重构为原生工具栏分页并自适应高度、适配 macOS 27 全高侧边栏、彻底消除歌单导航闪烁。"
+            echo "- 🎨 **原生 UIKit / AppKit 架构与核心功能（v0.4.0 & v0.4.1）**：全面原生界面（支持 iOS 26 / macOS 26 液态玻璃）、iOS AutoMix、播客、洛雪格式自定义音源脚本、Siri 与快捷指令、独立下载音质与第三方音源下载导出、\`-460\` 风控修复。"
+            echo "- 🎵 **VIP 歌曲播放稳定性增强（Fork 专属）**：iOS / macOS 双端保留阶梯式音质自适应回退（Hi-Res -> 无损 -> 极高 -> 较高 -> 标准）与网络/鉴权瞬时重试机制。"
+            echo "- 🚫 **彻底移除更新菜单与弹窗（Fork 专属）**：去除全新原生界面、工具栏分页设置与菜单栏中的检查更新入口与启动自动检查，纯净离线体验。"
+            echo "- 📂 **本地音乐库与锁屏实时歌词（Fork 专属）**：设备本地音乐库无缝接入原生 UIKit「我的」页面并自动绕过 AutoMix 引擎冲突，延续系统锁屏 / 灵动岛实时歌词同步。"
             echo
             echo "The IPA must be signed before installation (e.g. via TrollStore, AltStore, SideStore, or Apple Developer Certificate)."
           } > "$NOTES"
