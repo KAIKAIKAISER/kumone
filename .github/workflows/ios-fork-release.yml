@@ -63,12 +63,13 @@ jobs:
         run: |
           NOTES="$RUNNER_TEMP/release-notes.md"
           {
-            echo "Unsigned iOS build from commit \`$(git rev-parse --short HEAD)\` (synced with upstream \`v0.4.2\` + \`main\` through \`8b3cdb5\`)."
+            echo "Unsigned iOS build from commit \`$(git rev-parse --short HEAD)\` (synced with upstream \`v0.4.2\` + \`main\` through \`ba56e8b\`)."
             echo
             echo "### What's Changed in this Release"
-            echo "- 💿 **AutoMix 专辑顺序无缝衔接（v0.4.2 #263）**：开启智能过渡（AutoMix）时，同一张专辑中按顺序相邻的两首歌改为纯无缝衔接（gapless），不再强行交叉淡入或卡拍混音，保证连贯编排的专辑原汁原味听完（iOS / macOS 双端生效，洗牌/乱序队列仍保持智能过渡）。"
-            echo "- 🪟 **macOS 设置窗口与界面优化（#271 / #272 / #273）**：将 macOS 设置重构为原生工具栏分页并自适应高度、适配 macOS 27 全高侧边栏、彻底消除歌单导航闪烁。"
-            echo "- 🎨 **原生 UIKit / AppKit 架构与核心功能（v0.4.0 & v0.4.1）**：全面原生界面（支持 iOS 26 / macOS 26 液态玻璃）、iOS AutoMix、播客、洛雪格式自定义音源脚本、Siri 与快捷指令、独立下载音质与第三方音源下载导出、\`-460\` 风控修复。"
+            echo "- 🎚️ **修复拖动进度条回弹（#267）**：忽略异步 \`AVPlayer.seek\` 执行期间过期的进度回调，同步更新 \`PlaybackEngine\` 镜像位置并避免 iOS 播放条手势提前取消，彻底消除拖拽进度条跳回的问题。"
+            echo "- 🖼️ **修复 iOS 播放页点击封面打开专辑（#274）**：修复沉浸式布局开启「点击封面打开专辑」后点封面无响应的问题（展开歌词/队列时点击缩略封面仍返回封面），并让经典/大屏布局实时响应设置切换。"
+            echo "- ☁️ **修复云盘歌曲加载内嵌歌词（#265）**：为 \`/v1/cloud/get\` 解码的云盘曲目自动补全云盘标记，扩展解析 ID3v2 \`TXXX\`/\`TXX\` 歌词帧、FLAC 单数 \`LYRIC\` 标签以及无扩展名 URL 的 MP4/M4A \`ftyp\` 嗅探。"
+            echo "- 💿 **AutoMix 专辑顺序无缝衔接（v0.4.2 #263）**：开启智能过渡（AutoMix）时，同一张专辑中按顺序相邻的两首歌改为纯无缝衔接（gapless），不再强行交叉淡入或卡拍混音。"
             echo "- 🎵 **VIP 歌曲播放稳定性增强（Fork 专属）**：iOS / macOS 双端保留阶梯式音质自适应回退（Hi-Res -> 无损 -> 极高 -> 较高 -> 标准）与网络/鉴权瞬时重试机制。"
             echo "- 🚫 **彻底移除更新菜单与弹窗（Fork 专属）**：去除全新原生界面、工具栏分页设置与菜单栏中的检查更新入口与启动自动检查，纯净离线体验。"
             echo "- 📂 **本地音乐库与锁屏实时歌词（Fork 专属）**：设备本地音乐库无缝接入原生 UIKit「我的」页面并自动绕过 AutoMix 引擎冲突，延续系统锁屏 / 灵动岛实时歌词同步。"
